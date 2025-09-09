@@ -38,4 +38,9 @@ class ExternalViewHelper extends AbstractViewHelper
 
         return $shortener->getShorturlWithDomain();
     }
+
+    public function render()
+    {
+        // TODO: Implement render() method.
+    }
 }

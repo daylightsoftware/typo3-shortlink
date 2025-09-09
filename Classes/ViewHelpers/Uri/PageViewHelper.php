@@ -195,4 +195,8 @@ class PageViewHelper extends AbstractViewHelper
         return $uri->build();
     }
 
+    public function render()
+    {
+        // TODO: Implement render() method.
+    }
 }

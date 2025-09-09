@@ -89,4 +89,8 @@ class TypolinkViewHelper extends AbstractViewHelper
         return $typoLinkConfiguration;
     }
 
+    public function render()
+    {
+        // TODO: Implement render() method.
+    }
 }
