@@ -12,6 +12,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\Traits\CompileWithRenderStatic;
 
 class TypolinkViewHelper extends AbstractViewHelper
 {
+    use CompileWithRenderStatic;
     /**
      * Initialize arguments
      */
