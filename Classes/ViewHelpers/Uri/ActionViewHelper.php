@@ -226,8 +226,4 @@ class ActionViewHelper extends AbstractViewHelper
         return $uriBuilder->uriFor($action, $arguments, $controller, $extensionName, $pluginName);
     }
 
-    public function render()
-    {
-        // TODO: Implement render() method.
-    }
 }
