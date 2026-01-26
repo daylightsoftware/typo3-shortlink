@@ -69,7 +69,9 @@ class RedirectMiddleware implements MiddlewareInterface
      */
     private function handleGet(array $pathArr): ?ResponseInterface
     {
-        if ('/'.$pathArr[0].'/' === $this->confArr['base'] && !empty($pathArr[1])) {
+        $last = end($pathArr);
+        $secondLast = prev($pathArr);
+        if ('/'.$secondLast.'/' === $this->confArr['base'] && !empty($last)) {
 
             /** @var ShortlinkService $shortLink */
             $shortLink = GeneralUtility::makeInstance(ShortlinkService::class);
@@ -88,7 +90,7 @@ class RedirectMiddleware implements MiddlewareInterface
             /** @var Response $response */
             $response = GeneralUtility::makeInstance(Response::class);
             try {
-                $url = $shortLink->decode($pathArr[1]);
+                $url = $shortLink->decode($last);
             } catch (NoSuchShortlinkException $e) {
                 return $response->withStatus(404, $e->getMessage());
             } catch (ShortlinkPermissionDeniedException $e) {
