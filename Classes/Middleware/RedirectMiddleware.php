@@ -39,11 +39,12 @@ class RedirectMiddleware implements MiddlewareInterface
      */
     public function process(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface
     {
+        $pathArr = GeneralUtility::trimExplode('/', trim($request->getUri()->getPath(), '/'));
+        $lastPathSegment = end($pathArr);
+        $secondLastPathSegment = prev($pathArr);
         // check if we are responsible
-        if (strpos($request->getUri()->getPath(), $this->confArr['base']) === 0) {
-
+        if (!empty($secondLastPathSegment) && str_contains($this->confArr['base'],$secondLastPathSegment)) {
             // we are responsible, expand the uri
-            $pathArr = GeneralUtility::trimExplode('/', trim($request->getUri()->getPath(), '/'));
             if ($request->getMethod() === 'GET') {
                 $response = $this->handleGet($pathArr);
                 if ($response !== null) {
@@ -69,9 +70,9 @@ class RedirectMiddleware implements MiddlewareInterface
      */
     private function handleGet(array $pathArr): ?ResponseInterface
     {
-        $last = end($pathArr);
-        $secondLast = prev($pathArr);
-        if ('/'.$secondLast.'/' === $this->confArr['base'] && !empty($last)) {
+        $lastPathSegment = end($pathArr);
+        $secondLastPathSegment = prev($pathArr);
+        if ('/'.$secondLastPathSegment.'/' === $this->confArr['base'] && !empty($lastPathSegment)) {
 
             /** @var ShortlinkService $shortLink */
             $shortLink = GeneralUtility::makeInstance(ShortlinkService::class);
@@ -90,7 +91,7 @@ class RedirectMiddleware implements MiddlewareInterface
             /** @var Response $response */
             $response = GeneralUtility::makeInstance(Response::class);
             try {
-                $url = $shortLink->decode($last);
+                $url = $shortLink->decode($lastPathSegment);
             } catch (NoSuchShortlinkException $e) {
                 return $response->withStatus(404, $e->getMessage());
             } catch (ShortlinkPermissionDeniedException $e) {
